@@ -1,0 +1,6 @@
+build/
+*.o
+*.out
+*.vcd
+*.fst
+obj_dir/
