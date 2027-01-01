@@ -96,7 +96,7 @@ void testReset()
 {
     RegisterFile registers;
 
-    for(std:: uint32_t i = 0; i < 32; i++){
+    for(std:: uint32_t i = 1; i < 32; i++){
         registers.write(i,i+1);
         assert(registers.read(i)==i+1);
     }

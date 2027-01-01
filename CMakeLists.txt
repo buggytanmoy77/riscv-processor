@@ -59,3 +59,27 @@ target_link_libraries(register_file_test PRIVATE register_file)
 target_compile_options(register_file_test PRIVATE -UNDEBUG)
 
 add_test(NAME RegisterFileTest COMMAND register_file_test)
+
+# CPU library
+add_library(cpu STATIC
+    simulator/src/cpu.cpp
+)
+
+target_include_directories(cpu PUBLIC
+    simulator/include
+)
+
+target_link_libraries(cpu PUBLIC register_file)
+
+target_link_libraries(simulator PRIVATE cpu)
+
+# CPU tests
+add_executable(cpu_test
+    tests/cpu_test.cpp
+)
+
+target_link_libraries(cpu_test PRIVATE cpu)
+
+target_compile_options(cpu_test PRIVATE -UNDEBUG)
+
+add_test(NAME CPUTest COMMAND cpu_test)
