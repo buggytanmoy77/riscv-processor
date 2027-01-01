@@ -37,3 +37,25 @@ target_compile_options(decoder_test PRIVATE -UNDEBUG)
 enable_testing()
 
 add_test(NAME DecoderTest COMMAND decoder_test)
+
+# Register file library
+add_library(register_file STATIC
+    simulator/src/register_file.cpp
+)
+
+target_include_directories(register_file PUBLIC
+    simulator/include
+)
+
+target_link_libraries(simulator PRIVATE register_file)
+
+# Register file tests
+add_executable(register_file_test
+    tests/register_file_test.cpp
+)
+
+target_link_libraries(register_file_test PRIVATE register_file)
+
+target_compile_options(register_file_test PRIVATE -UNDEBUG)
+
+add_test(NAME RegisterFileTest COMMAND register_file_test)
