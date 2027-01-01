@@ -83,3 +83,36 @@ target_link_libraries(cpu_test PRIVATE cpu)
 target_compile_options(cpu_test PRIVATE -UNDEBUG)
 
 add_test(NAME CPUTest COMMAND cpu_test)
+
+# ALU library
+add_library(alu STATIC
+    simulator/src/alu.cpp
+)
+
+target_include_directories(alu PUBLIC
+    simulator/include
+)
+
+target_link_libraries(cpu PRIVATE alu decoder)
+
+# ALU tests
+add_executable(alu_test
+    tests/alu_test.cpp
+)
+
+target_link_libraries(alu_test PRIVATE alu)
+
+target_compile_options(alu_test PRIVATE -UNDEBUG)
+
+add_test(NAME ALUTest COMMAND alu_test)
+
+# Execution integration tests
+add_executable(execution_test
+    tests/execution_test.cpp
+)
+
+target_link_libraries(execution_test PRIVATE cpu)
+
+target_compile_options(execution_test PRIVATE -UNDEBUG)
+
+add_test(NAME ExecutionTest COMMAND execution_test)

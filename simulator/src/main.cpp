@@ -1,32 +1,40 @@
-#include<iostream>
-#include<bitset>
-#include<cstdint>
-#include<string>
+#include <iostream>
+#include <array>
+#include <cstdint>
 
-#include "decoder.hpp"
+#include "cpu.hpp"
 
-using namespace std;
+int main()
+{
+    CPU cpu;
 
-int main(){
-    uint32_t instruction {0x026283B3};
+    const std::array<std::uint32_t, 3> program
+    {
+        0x00A00293,  // ADDI x5, x0, 10
+        0x01400313,  // ADDI x6, x0, 20
+        0x006283B3   // ADD  x7, x5, x6
+    };
 
-    const DecodedInstruction decoded = decode(instruction);
+    std::cout << "Starting CPU simulation\n\n";
 
-    const auto opcode = instruction & 0x7Fu;
+    for (const auto instruction : program)
+    {
+        std::cout << "Current PC: " << cpu.getPC() << '\n';
 
-    cout << "Decimal : "<< instruction<<endl;
-    cout << "Binary : "<< bitset<32>(instruction)<<endl;
-    cout << "Hexadecimal : "<<hex<<instruction<<endl;
-    cout << dec;
+        std::cout << "Instruction: 0x"
+                  << std::hex << instruction
+                  << std::dec << '\n';
 
-    if(decoded.operation != Operation::INVALID){
-        cout <<"Decoded Instruction : "<<operationToString(decoded.operation)<< " x"<<decoded.rd<<", x"<< decoded.rs1<<", ";
-        if(opcode == 0x13)cout<<decoded.immediate;
-        else if(opcode == 0x33)cout << "x" << decoded.rs2;
-        cout << endl;
+        cpu.execute(instruction);
+
+        std::cout << "x5: " << cpu.readRegister(5) << '\n';
+        std::cout << "x6: " << cpu.readRegister(6) << '\n';
+        std::cout << "x7: " << cpu.readRegister(7) << '\n';
+
+        std::cout << "Next PC: " << cpu.getPC() << '\n';
+
+        std::cout << "-----------------------\n";
     }
-    else{
-        cout << "Unsupported instruction\n";
-    }
+
     return 0;
 }

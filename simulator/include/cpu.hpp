@@ -22,4 +22,6 @@ public:
                        std::uint32_t value);
 
     void reset();
+
+    void execute(std::uint32_t instruction);
 };
